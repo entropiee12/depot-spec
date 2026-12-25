@@ -1,31 +1,42 @@
-# Depot package format (.dpk) — draft 0
+# Depot Package Format (`.dpk`)
 
-Status: **draft, unstable. Not for implementation yet.**
+Status: **draft (established decisions recorded; awaiting maintainer acceptance).**
 
 ## Container
-- A `.dpk` is a POSIX.1-2001 (pax) TAR archive compressed with Zstandard.
-- Entries use relative, normalized paths. Absolute paths, `..` components,
-  device nodes, fifos and sockets are forbidden.
-- Symbolic and hard links are forbidden in v0.
-- Duplicate entry names are an error.
-- Decompression must be subject to configurable limits on total size, entry
-  count and per-entry size. Implementations must refuse archives exceeding limits.
 
-## Layout (proposed)
+- File extension: `.dpk`.
+- Archive format: POSIX.1-2001 (`pax`) TAR archive compressed with Zstandard (`zstd`).
+- Entries use relative, normalized forward-slash paths.
+- Absolute paths, parent-directory (`..`) components, device nodes, FIFOs, and sockets are forbidden.
+- Symbolic links and hard links are forbidden.
+- Duplicate entry paths are an error.
+- Decompression and extraction must enforce configurable limits on total decompressed size, entry count, and per-entry size. Implementations must reject archives that exceed configured limits (decompression bomb protection).
+- Package integrity is verified using SHA-256 digests recorded in repository metadata.
 
-```
+## Layout
+
+```text
 depot.toml          manifest (required, at archive root)
-assets/             icons, screenshots
+assets/             icons, screenshots (optional)
 payload/            installable content
-resources/          non-executable resources
-LICENSE             license text
+resources/          non-executable resources (optional)
+LICENSE             license text (recommended)
 ```
 
 ## Determinism
-`depot package build` must produce byte-identical output for identical inputs:
-sorted entries, normalized uid/gid/uname/gname/mtime/mode, no environment leakage.
 
-## Open questions
-- Seekable zstd vs single-frame zstd.
-- Whether to mandate a manifest signature entry inside the archive.
-- Maximum archive and file sizes.
+Package builders must produce byte-identical `.dpk` output for identical inputs:
+sorted entry order, normalized `uid`/`gid`/`uname`/`gname`/`mtime`/`mode`, and no environment leakage.
+
+## Simplicity Principle
+
+Ordinary `.dpk` packages remain conventional and simple:
+- No Nix flakes.
+- No mandatory source compilation.
+- No compulsory Nix-style content-addressed store.
+
+## Open Questions
+
+- Seekable Zstandard vs single-frame Zstandard compression framing.
+- Whether to define an optional in-archive manifest signature entry in addition to repository TUF metadata.
+- Default numeric caps for total archive size, entry count, and per-entry size.
