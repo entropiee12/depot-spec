@@ -4,12 +4,12 @@ Status: **draft (established decisions recorded; awaiting maintainer acceptance)
 
 ## Distribution Artifacts
 
-| Artifact | Format | `libdepot` Linkage | Notes |
-|---|---|---|---|
-| `depot.apk` | Android APK | Bundled inside the APK | Self-contained Android application distribution |
-| `depot.dpk` | `.dpk` package | Runtime dependency on `libdepot` | Must **not** bundle `libdepot` |
-| `depot-cli.dpk` | `.dpk` package | Versioned runtime dependency on `libdepot` | Must **not** bundle `libdepot` |
-| `libdepot.dpk` | `.dpk` package | Provides the shared library | Independently distributed native shared library |
+| Artifact | Format | Manifest / Package ID | `libdepot` Linkage | Required Constraints |
+|---|---|---|---|---|
+| `depot.apk` | Android APK | `AndroidManifest.xml` (`org.depot.android`) | Bundled inside APK (`lib/<abi>/libdepot_jni.so`) | `arm64-v8a` and `x86_64` native libs |
+| `depot.dpk` | `.dpk` package | `depot.toml` (`org.depot.app`) | Runtime dependency on `libdepot` | Explicit SemVer + `abi` constraint; must **not** bundle `libdepot` |
+| `depot-cli.dpk` | `.dpk` package | `depot.toml` (`org.depot.cli`) | Versioned runtime dependency on `libdepot` | Explicit SemVer + `abi` constraint; must **not** bundle `libdepot` |
+| `libdepot.dpk` | `.dpk` package | `depot.toml` (`org.depot.libdepot`) | Provides the native shared library | Declares explicit `package.abi` and target architecture |
 
 Rules:
 - `.dpk` packages must **never** bundle `libdepot`.
@@ -23,6 +23,17 @@ All Depot components use the following canonical mapping across Android packagin
 |---|---|---|
 | `arm64-v8a` | `aarch64-linux-android` | `arm64` |
 | `x86_64` | `x86_64-linux-android` | `x86_64` |
+
+## Android Sandbox Native-Library Loading Status
+
+- On standard unrooted Android devices, a separately installed `libdepot.dpk` shared library is **not** automatically loadable across application sandboxes due to app-private data directories, SELinux contexts, W^X execution restrictions on writable directories (API 29+), linker namespaces, and `nativeLibraryDir` / `dlopen` constraints.
+- Consequently, `depot.apk` bundles `libdepot` directly inside the APK for standard unrooted Android installations.
+- Cross-sandbox loading of an externally managed `libdepot.dpk` requires either a supported IPC / bound-service boundary or a managed environment that explicitly permits shared library access.
+
+## Android `PackageInstaller` vs Isolated DPK Transactions
+
+- **Isolated DPK transactions** operate on a single explicit root directory with staging, backups, exclusive file ownership checks in SQLite, configuration preservation, and a transaction journal supporting recovery and file restoration after interrupted operations.
+- **Android `PackageInstaller` sessions** manage ordinary APK installations through platform-controlled APIs and user confirmation intents (`STATUS_PENDING_USER_ACTION`). Multi-step operations combining APK installation with DPK state changes are **not** globally atomic across the Android platform installer and Depot's SQLite journal; clients must surface partial outcomes clearly and never bypass platform authorization or admin policies.
 
 ## Shared Library Architecture and Licensing
 

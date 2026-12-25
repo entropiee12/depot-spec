@@ -7,17 +7,23 @@ Status: **draft (established decisions recorded; awaiting maintainer acceptance)
 A repository is a static file tree served over HTTPS (`https://`) or local filesystem (`file://`) with no required server-side code:
 
 ```text
-repo.toml           repository metadata
-metadata/           TUF metadata (root, targets, snapshot, timestamp)
-index/              generated package index
-packages/           .dpk files
-assets/             icons, banners (optional)
+repo.toml                   repository metadata
+metadata/
+  1.root.json               initial signed TUF 1.0 root metadata
+  2.root.json               rotated root metadata (sequential)
+  timestamp.json            signed timestamp metadata
+  snapshot.json             signed snapshot metadata
+  targets.json              signed targets metadata
+targets/
+  index/                    generated package index
+  packages/                 .dpk files
+assets/                     icons, banners (optional)
 ```
 
 Requirements:
 - Deterministic index regeneration from the package set.
-- Signed repository metadata verified using TUF via `tough` (see [trust.md](trust.md)).
-- No silent downgrade to unsigned, unverified, or stale repositories.
+- TUF 1.0 metadata serialized in OLPC Canonical JSON (`spec_version: "1.0.0"`, Ed25519 keys, RFC-3339 UTC `expires`) for interoperability with `tough` (see [trust.md](trust.md)).
+- No silent downgrade to unsigned, unverified, plaintext `http://`, or stale repositories.
 - Atomic updates so clients never observe partially written metadata or indexes.
 - Mirrorability by plain file copy.
 
@@ -33,9 +39,10 @@ Requirements:
 - **Exclusive ownership**: installing a package must fail rather than overwrite a file owned by a different installed package.
 - **Configuration preservation**: precedence is explicit user setting > package-declared default > preserve if undefined.
 - **Rollback**: targets transaction recovery and file restoration for interrupted or failed transactions (using staging and a transaction journal). Advanced generational filesystem rollback is deferred.
+- **Platform boundary**: isolated DPK transactions do not make Android `PackageInstaller` APK sessions globally atomic; see [distribution.md](distribution.md).
 - **Shared state**: accessed directly where platform permissions permit, and through a documented service interface where isolation requires it.
 
 ## Open Questions
 
 - Final index wire encoding (JSON vs CBOR).
-- Content-addressed vs named package path conventions under `packages/`.
+- Content-addressed vs named package path conventions under `targets/packages/`.
