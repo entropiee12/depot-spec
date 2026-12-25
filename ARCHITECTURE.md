@@ -1,9 +1,14 @@
 # Architecture
 
-depot-spec is documentation and fixtures only. It has no runtime.
+`depot-spec` contains specifications and documentation only. It has no runtime code.
 
-Consumers: libdepot (implementation), depot-cli/depot-sdk (CLI UX wording),
-third-party implementers.
+## Shared Library Architecture
 
-Change control: spec changes land via PR with a spec-change summary and, for
-normative changes, an ADR reference in Noura.
+- `depot-format` (`Apache-2.0`) defines shared archive, manifest, and package-format types.
+- `libdepot` (`GPL-3.0-or-later`) depends on `depot-format` and implements repository verification, dependency resolution, SQLite state, and transactions.
+- `depot-sdk` (`Apache-2.0`) depends on `depot-format` only (no dependency on `libdepot`).
+- `depot` (`GPL-3.0-or-later`) and `depot-cli` (`GPL-3.0-or-later`) depend on `libdepot`.
+
+## Change Control
+
+Specification changes land via pull request with a summary of normative impact and a corresponding entry in [DECISIONS.md](DECISIONS.md).

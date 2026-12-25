@@ -1,18 +1,23 @@
-# Repository trust — proposed, unresolved
+# Repository Trust
 
-Status: **proposal, not accepted.**
+Status: **draft (established decisions recorded; awaiting maintainer acceptance).**
 
-Requirements established so far:
-- Initial trust establishment (fingerprint pinning / out-of-band).
+## Model
+
+Depot uses **The Update Framework (TUF)**, implemented in Rust via **`tough`**.
+
+- **Signatures**: Ed25519.
+- **Package hashing**: SHA-256.
+
+## Required Properties
+
+- Initial trust establishment via pinned root metadata / out-of-band fingerprint.
 - Key rotation and revocation without bricking clients.
-- Metadata expiration and replay protection (snapshot/timestamp-style).
-- Downgrade protection.
-- Consistent snapshots across index and packages.
-- Package hash verification independent of signature checks.
-- Signatures: Ed25519. Hashing: SHA-256.
+- Metadata expiration and replay protection (`timestamp` and `snapshot` roles).
+- Downgrade protection against older signed metadata.
+- Consistent snapshots across repository metadata, index, and package artifacts.
+- Package SHA-256 verification performed independently after download before extraction or installation.
 
-Candidate designs: TUF (The Update Framework), or a reduced TUF-like profile.
-We explicitly do not invent primitives. Decision required before Milestone 4.
+## Trust Boundaries
 
-A valid signature proves authenticity relative to a trusted key; it does NOT prove
-the package is harmless.
+A valid signature proves authenticity relative to a trusted key; it does **not** prove that a package is harmless or bug-free. Clients must still enforce safe archive extraction, file ownership checks, and platform security boundaries.

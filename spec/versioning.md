@@ -1,6 +1,20 @@
-# Version semantics — open question
+# Versioning and ABI Compatibility
 
-Status: **undecided.**
+Status: **draft (established decisions recorded; awaiting maintainer acceptance).**
 
-Options: SemVer 2.0.0; Debian-style upstream/revision; CalVer.
-Decision needed before the manifest spec is frozen and before the resolver is built.
+## Package Versions
+
+- All Depot packages use **Semantic Versioning 2.0.0** (`MAJOR.MINOR.PATCH[-PRERELEASE][+BUILD]`).
+- Dependency resolution uses **PubGrub** with SemVer version requirement ranges.
+
+## Target Architectures
+
+Initial supported architectures:
+- ARM64 (`arm64`; Android ABI `arm64-v8a`)
+- x86-64 (`x86_64`)
+
+## ABI Compatibility Constraints
+
+- Native shared libraries distributed as `.dpk` packages (such as `libdepot.dpk`) declare an explicit ABI identifier/version.
+- Consumers distributed as `.dpk` packages (such as `depot.dpk` and `depot-cli.dpk`) must declare explicit version and ABI compatibility constraints on their native shared-library dependencies.
+- Clients and resolvers must reject upgrades or installations that violate declared ABI constraints.

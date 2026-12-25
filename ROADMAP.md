@@ -1,7 +1,9 @@
-# depot-spec roadmap
+# Scope and Status
 
-Follows the ecosystem roadmap in `depot/ROADMAP.md` (Milestones 1 and 4).
+`depot-spec` tracks the public specifications for the Depot package ecosystem:
 
-- M1: draft DPK format, manifest, repository layout; trust model decision recorded.
-- M4: trust spec finalized; fixtures for malformed inputs; interoperability tests.
-- Ongoing: versioning policy, deprecation policy.
+- Package container (`.dpk`), manifest (`depot.toml`), and versioning (`SemVer 2.0.0`).
+- Repository format, priority selection, TUF trust (`tough`), and local transaction semantics.
+- Distribution model across APK and DPK artifacts.
+
+Conformance fixtures and frozen specification versions will be added after maintainer acceptance of the entries in [DECISIONS.md](DECISIONS.md).
