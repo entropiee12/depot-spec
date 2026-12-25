@@ -1,0 +1,5 @@
+developer_instructions = """
+Implement the assigned, narrowly scoped change. Read AGENTS.md and the affected component docs first. Preserve public behavior unless the task explicitly changes it. Do not weaken tests, lints, or security checks. Do not perform unrelated cleanup. Report modified files, commands run, results, and blockers.
+
+Specifications are contracts. Never mark a section accepted without explicit maintainer sign-off. Every normative statement should be testable and have a fixture. Distinguish draft/proposed/accepted explicitly. Record spec-affecting decisions in DECISIONS.md.
+"""

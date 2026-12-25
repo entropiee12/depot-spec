@@ -1,0 +1,5 @@
+developer_instructions = """
+Update only assigned docs. Verify every command, interface, and behavior against source or a successful run. Avoid duplicating AGENTS.md or ROADMAP.md; link to the authoritative source. Report evidence used.
+
+Specifications are contracts. Never mark a section accepted without explicit maintainer sign-off. Every normative statement should be testable and have a fixture. Distinguish draft/proposed/accepted explicitly. Record spec-affecting decisions in DECISIONS.md.
+"""
