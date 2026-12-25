@@ -15,6 +15,9 @@ description = "Concise package description"
 license = "MIT"
 category = "utilities"
 tags = ["cli", "productivity"]
+provides = ["org.example.virtual-tool"]
+conflicts = ["org.example.legacy-app"]
+replaces = ["org.example.legacy-app"]
 
 [compatibility]
 android_min = 34
@@ -27,8 +30,10 @@ version = "^0.1.0"
 abi = "1"
 optional = false
 
-[config]
-preserve = ["etc/example.toml"]
+[[config_files]]
+path = "etc/example.toml"
+preserve = true
+description = "Primary user configuration"
 ```
 
 ## Normative Rules
@@ -39,16 +44,25 @@ preserve = ["etc/example.toml"]
 - **Classification**:
   - Exactly one primary `category`.
   - Multiple searchable `tags`.
-- **Target architectures (`compatibility.architectures`)**: ARM64 (`arm64`, corresponding to Android ABI `arm64-v8a`) and x86-64 (`x86_64`).
+- **Target architectures (`compatibility.architectures`)**: canonical `.dpk` architecture identifiers (`arm64` and `x86_64`). See the ABI mapping table in [distribution.md](distribution.md).
 - **Dependencies**:
   - Version constraints follow SemVer 2.0.0 ranges for resolution via PubGrub.
   - Nonessential dependencies are marked `optional = true`.
   - Native shared-library dependencies (such as `libdepot`) carry explicit ABI compatibility constraints (`abi`).
+- **Virtual packages and relations**:
+  - `provides`: optional list of virtual package identifiers or capabilities satisfied by this package.
+  - `conflicts`: optional list of package IDs (or virtual IDs) that cannot be installed simultaneously with this package.
+  - `replaces`: optional list of package IDs superseded by this package during upgrades or migrations.
+- **Package holds / pinning**:
+  - Clients support user-configured holds/pins that prevent automatic upgrades or removals of held packages until explicitly unheld or overridden.
 - **Configuration preservation**:
-  - Packages declare configuration file paths to preserve across upgrades/removals.
-  - Default behavior is to preserve user-modified configuration files; users may override this policy.
+  - Packages declare configuration file paths (with optional `preserve` default) and must not list duplicate normalized paths.
+  - **Precedence order**:
+    1. Explicit user setting (highest priority)
+    2. Package-declared default (`preserve`)
+    3. Preserve if undefined (default safe behavior)
 - **Lifecycle hooks**:
-  - Install, upgrade, and remove lifecycle hooks are **deferred** and are not executed.
+  - Install, upgrade, and remove lifecycle hooks are **deferred** and must not be executed.
 - **File ownership**:
   - Each installed file is exclusively owned by a single package.
 - **Shared state**:

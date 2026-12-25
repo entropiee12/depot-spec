@@ -9,9 +9,9 @@ Status: **draft (established decisions recorded; awaiting maintainer acceptance)
 
 ## Target Architectures
 
-Initial supported architectures:
-- ARM64 (`arm64`; Android ABI `arm64-v8a`)
-- x86-64 (`x86_64`)
+Initial supported architectures (see full mapping table in [distribution.md](distribution.md)):
+- `arm64` (Android ABI `arm64-v8a`, Rust target `aarch64-linux-android`)
+- `x86_64` (Android ABI `x86_64`, Rust target `x86_64-linux-android`)
 
 ## ABI Compatibility Constraints
 

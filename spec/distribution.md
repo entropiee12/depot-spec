@@ -15,6 +15,15 @@ Rules:
 - `.dpk` packages must **never** bundle `libdepot`.
 - All `.dpk` consumers of `libdepot` must declare explicit version constraints and ABI compatibility constraints.
 
+## Canonical ABI Mapping
+
+All Depot components use the following canonical mapping across Android packaging, Rust toolchains, and `.dpk` manifests:
+
+| Android ABI | Rust Target Triple | `.dpk` Architecture |
+|---|---|---|
+| `arm64-v8a` | `aarch64-linux-android` | `arm64` |
+| `x86_64` | `x86_64-linux-android` | `x86_64` |
+
 ## Shared Library Architecture and Licensing
 
 | Component | Role | License | Dependencies |
