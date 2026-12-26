@@ -42,6 +42,15 @@ Requirements:
 - **Platform boundary**: isolated DPK transactions do not make Android `PackageInstaller` APK sessions globally atomic; see [distribution.md](distribution.md).
 - **Shared state**: accessed directly where platform permissions permit, and through a documented service interface where isolation requires it.
 
+## F-Droid Index v2 Read-Only Compatibility
+
+Depot clients may provide a read-only compatibility adapter that normalizes F-Droid `index-v2.json` entries into Depot repository index records:
+
+- Mapped fields: `metadata.name`, `summary`, `categories` (first entry as primary category, remaining as tags), and per-version `manifest.versionName`, `versionCode`, `file.name`, `file.sha256`, and `file.size`.
+- **Trust preservation**: Repository-specific trust verification remains mandatory; malformed SHA-256 digests and plaintext `http://` repository or artifact URLs must be rejected.
+- **No default third-party repos**: No third-party or F-Droid repositories are enabled by default. Users add and trust them explicitly.
+- **Read-only scope**: F-Droid repositories are consumed read-only; Depot does not publish or mutate F-Droid index metadata.
+
 ## Open Questions
 
 - Final index wire encoding (JSON vs CBOR).

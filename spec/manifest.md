@@ -15,6 +15,9 @@ description = "Concise package description"
 license = "MIT"
 category = "utilities"
 tags = ["cli", "productivity"]
+icon = "assets/icon.png"
+screenshots = ["assets/screen-1.png"]
+changelog = "CHANGELOG.md"
 provides = ["org.example.virtual-tool"]
 conflicts = ["org.example.legacy-app"]
 replaces = ["org.example.legacy-app"]
@@ -44,6 +47,11 @@ description = "Primary user configuration"
 - **Classification**:
   - Exactly one primary `category`.
   - Multiple searchable `tags`.
+- **Rich presentation metadata (optional)**:
+  - `icon`: optional relative normalized asset path (no absolute paths or `..` traversal) or `https://` URL.
+  - `screenshots`: optional list of relative normalized asset paths or `https://` URLs; deduplicated and sorted deterministically on normalization.
+  - `changelog`: optional relative normalized path or `https://` URL.
+  - Plaintext `http://` URLs are rejected. Clients only render populated metadata sections.
 - **Target architectures (`compatibility.architectures`)**: canonical `.dpk` architecture identifiers (`arm64` and `x86_64`). See the ABI mapping table in [distribution.md](distribution.md).
 - **Dependencies**:
   - Version constraints follow SemVer 2.0.0 ranges for resolution via PubGrub.
