@@ -16,7 +16,29 @@ jobs:
   docs:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Check GitHub Actions are pinned to 40-char commit SHAs
+        run: |
+          set -euo pipefail
+          unpinned=0
+          while IFS= read -r -d '' wf; do
+            while IFS= read -r line; do
+              ref="${line#*uses: }"
+              ref="${ref%%#*}"
+              ref="$(echo "$ref" | tr -d '[:space:]"'"'")"
+              # Skip local actions (./...) and reusable workflow refs handled separately
+              if [[ "$ref" == ./* ]]; then
+                continue
+              fi
+              if ! [[ "$ref" =~ ^[^@]+@[0-9a-f]{40}$ ]]; then
+                echo "unpinned action in $wf: $ref"
+                unpinned=1
+              fi
+            done < <(grep -E '^[[:space:]]*-?[[:space:]]*uses:[[:space:]]+' "$wf" || true)
+          done < <(find .github/workflows -type f \( -name '*.yml' -o -name '*.yaml' \) -print0)
+          if [ "$unpinned" -ne 0 ]; then
+            exit 1
+          fi
       - name: Check markdown files are non-empty and UTF-8
         run: |
           set -euo pipefail
