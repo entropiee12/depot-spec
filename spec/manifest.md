@@ -50,7 +50,7 @@ description = "Primary user configuration"
 - **Rich presentation metadata (optional)**:
   - `icon`: optional relative normalized asset path (no absolute paths or `..` traversal) or `https://` URL.
   - `screenshots`: optional list of relative normalized asset paths or `https://` URLs; deduplicated and sorted deterministically on normalization.
-  - `changelog`: optional relative normalized path or `https://` URL.
+  - `changelog`: optional safe relative normalized path (no absolute paths or `..` traversal), `https://` URL, or non-empty multi-line inline changelog text without disallowed control characters.
   - Plaintext `http://` URLs are rejected. Clients only render populated metadata sections.
 - **Target architectures (`compatibility.architectures`)**: canonical `.dpk` architecture identifiers (`arm64` and `x86_64`). See the ABI mapping table in [distribution.md](distribution.md).
 - **Dependencies**:
