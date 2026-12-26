@@ -14,6 +14,7 @@ Status: **draft (established decisions recorded; awaiting maintainer acceptance)
 Rules:
 - `.dpk` packages must **never** bundle `libdepot`.
 - All `.dpk` consumers of `libdepot` must declare explicit version constraints and ABI compatibility constraints.
+- End-user verification commands for release checksums, Sigstore signatures, Android APK certificates, and TUF root pinning are documented in [verification.md](verification.md).
 
 ## Canonical ABI Mapping
 
