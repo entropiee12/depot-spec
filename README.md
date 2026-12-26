@@ -12,6 +12,7 @@ Authoritative specifications for Depot package and repository formats.
 | [spec/trust.md](spec/trust.md) | Repository trust model (TUF / `tough`, Ed25519, SHA-256) | draft (decisions recorded) |
 | [spec/versioning.md](spec/versioning.md) | SemVer 2.0.0 and ABI compatibility constraints | draft (decisions recorded) |
 | [spec/distribution.md](spec/distribution.md) | Distribution model, artifact layout, and component boundaries | draft (decisions recorded) |
+| [spec/verification.md](spec/verification.md) | End-user checksum, signature, APK, and TUF root verification | draft (decisions recorded) |
 
 Design decisions and their status are tracked in [DECISIONS.md](DECISIONS.md).
 Nothing here is final until marked accepted by maintainer sign-off.
