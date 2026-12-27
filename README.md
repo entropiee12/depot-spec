@@ -13,6 +13,7 @@ Authoritative specifications for Depot package and repository formats.
 | [spec/trust.md](spec/trust.md) | Repository trust model (TUF 1.0 / `tough`, Ed25519, SHA-256) | draft |
 | [spec/versioning.md](spec/versioning.md) | SemVer 2.0.0 and ABI compatibility constraints | draft |
 | [spec/distribution.md](spec/distribution.md) | APK/DPK distribution model and component boundaries | draft |
+| [spec/native-dpk-compatibility.md](spec/native-dpk-compatibility.md) | Native DPK dependency, ABI, ownership, and sandbox contract | draft |
 | [spec/verification.md](spec/verification.md) | Checksum, Sigstore, APK signature, and TUF root verification | draft |
 
 Decisions are tracked in [DECISIONS.md](DECISIONS.md). No specification is final until accepted by maintainer sign-off.
